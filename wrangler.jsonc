@@ -10,6 +10,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "mssn-lasu",
 	"main": ".open-next/worker.js",
+	"account_id": "42e2cc8fd39c5252c77b2d3dcb92df7e",
 	"compatibility_date": "2026-12-03",
 	"compatibility_flags": [
 		"global_fetch_strictly_public"
