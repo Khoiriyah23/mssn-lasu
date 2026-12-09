@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Fraunces, Manrope } from "next/font/google";
+import { PrayerStrip } from "@/components/site/PrayerStrip";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${fraunces.variable} ${manrope.variable} ${amiri.variable}`}>
       <body>
+        <PrayerStrip />
         <SiteHeader />
         {children}
       </body>
