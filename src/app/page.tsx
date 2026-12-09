@@ -1,52 +1,64 @@
-import Image from "next/image";
+import { WordRise } from "@/components/motion/WordRise";
+
+const swatches = [
+  { name: "Ink", hex: "#0B1A2B", cls: "bg-ink" },
+  { name: "Ink soft", hex: "#13263B", cls: "bg-ink-soft" },
+  { name: "Sand", hex: "#F4EBDD", cls: "bg-sand border border-ink/10" },
+  { name: "Sand deep", hex: "#E8DAC3", cls: "bg-sand-deep" },
+  { name: "Copper", hex: "#B8763E", cls: "bg-copper" },
+  { name: "Copper deep", hex: "#8F5524", cls: "bg-copper-deep" },
+  { name: "Copper light", hex: "#D49A62", cls: "bg-copper-light" },
+  { name: "Emerald", hex: "#1F6B4F", cls: "bg-emerald" },
+];
 
 export default function Home() {
-	return (
-		<div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-			<main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-				<Image className="dark:invert" src="/next.svg" alt="Next.js logo" width={180} height={38} priority />
-				<ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-					<li className="mb-2 tracking-[-.01em]">
-						Get started by editing{" "}
-						<code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-							src/app/page.tsx
-						</code>
-						.
-					</li>
-					<li className="tracking-[-.01em]">Save and see your changes instantly.</li>
-				</ol>
+  return (
+    <main className="min-h-svh px-6 py-16 md:px-12">
+      <div className="mx-auto max-w-6xl space-y-16">
+        <header className="space-y-5">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-copper-deep">
+            Design system preview
+          </p>
+          <WordRise
+            text="Muslim Students' Society of Nigeria, LASU"
+            className="font-display text-5xl leading-[1.05] md:text-7xl"
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <a href="#" className="btn btn-primary">Primary button</a>
+            <a href="#" className="btn btn-outline">Outline button</a>
+            <a href="#" className="link-sweep font-semibold text-copper-deep">Sweep link</a>
+          </div>
+          <p className="max-w-2xl text-lg text-muted">
+            Temporary page for checking colours and type. It will be replaced by the real home page.
+          </p>
+          <p lang="ar" dir="rtl" className="font-arabic text-3xl text-emerald">
+            بسم الله الرحمن الرحيم
+          </p>
+        </header>
 
-				<div className="flex gap-4 items-center flex-col sm:flex-row">
-					<a
-						className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-						href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Read our docs
-					</a>
-				</div>
-			</main>
-			<footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image aria-hidden src="/file.svg" alt="File icon" width={16} height={16} />
-					Learn
-				</a>
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image aria-hidden src="/globe.svg" alt="Globe icon" width={16} height={16} />
-					Go to nextjs.org →
-				</a>
-			</footer>
-		</div>
-	);
+        <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {swatches.map((s) => (
+            <div key={s.name} className="space-y-2">
+              <div className={`h-24 rounded-2xl ${s.cls}`} />
+              <p className="text-sm font-semibold">{s.name}</p>
+              <p className="text-xs text-muted">{s.hex}</p>
+            </div>
+          ))}
+        </section>
+
+        <section className="space-y-4 rounded-3xl bg-ink p-8 text-sand md:p-12">
+          <h2 className="font-display text-4xl md:text-5xl">A dark section sample</h2>
+          <p className="max-w-xl text-mist">
+            Muted text on ink. Body copy should stay readable on cheaper phone screens.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a href="#" className="btn btn-light">Light button</a>
+            <a href="#" className="link-sweep font-semibold text-copper-light">
+              A copper link on ink
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
 }

@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
-:root {
-	--background: #ffffff;
-	--foreground: #171717;
+/* MSSN LASU design tokens — Night & Sand */
+@theme {
+  --color-ink: #0b1a2b;
+  --color-ink-soft: #13263b;
+  --color-sand: #f4ebdd;
+  --color-sand-deep: #e8dac3;
+  --color-copper: #b8763e;
+  --color-copper-deep: #8f5524;
+  --color-copper-light: #d49a62;
+  --color-emerald: #1f6b4f;
+  --color-muted: #5b6573;
+  --color-mist: #8a97a6;
+
+  --ease-saff: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--background: #0a0a0a;
-		--foreground: #ededed;
-	}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-sand font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-copper text-sand;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-copper;
+  }
 }
 
-body {
-	background: var(--background);
-	color: var(--foreground);
-	font-family: Arial, Helvetica, sans-serif;
+/* Shared motion building blocks — one easing curve: var(--ease-saff) */
+@layer components {
+  /* Button: a fill rising from below */
+  .btn {
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold;
+    transition: color 0.6s var(--ease-saff);
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-fill);
+    transform: translateY(101%);
+    transition: transform 0.6s var(--ease-saff);
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: translateY(0);
+  }
+
+  .btn-primary {
+    @apply bg-ink text-sand;
+    --btn-fill: var(--color-copper-deep);
+  }
+
+  .btn-light {
+    @apply bg-sand text-ink;
+    --btn-fill: var(--color-copper-light);
+  }
+
+  .btn-outline {
+    @apply border border-ink/20 text-ink;
+    --btn-fill: var(--color-ink);
+  }
+
+  .btn-outline:hover,
+  .btn-outline:focus-visible {
+    @apply text-sand;
+  }
+
+  /* Link: underline sweeping in from the left, out to the right */
+  .link-sweep {
+    position: relative;
+  }
+
+  .link-sweep::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-saff);
+  }
+
+  .link-sweep:hover::after,
+  .link-sweep:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Headline: masked word reveal (used by <WordRise />) */
+  .word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+
+  .word-rise {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: word-rise 1s var(--ease-saff) forwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+  }
+}
+
+@keyframes word-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-rise {
+    animation: none;
+    transform: none;
+  }
+
+  .btn::before,
+  .link-sweep::after {
+    transition: none;
+  }
 }
