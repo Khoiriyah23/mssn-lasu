@@ -83,6 +83,29 @@
     @apply text-sand;
   }
 
+  /* Button on dark sections: outline that fills with sand */
+  .btn-ghost-light {
+    @apply border border-sand/25 text-sand;
+    --btn-fill: var(--color-sand);
+  }
+
+  .btn-ghost-light:hover,
+  .btn-ghost-light:focus-visible {
+    @apply text-ink;
+  }
+
+  /* Saff: the open place in the row fills when the visitor reaches for Join */
+  .saff-gap {
+    transition:
+      background-color 0.6s var(--ease-saff),
+      scale 0.6s var(--ease-saff);
+  }
+
+  .saff-stage:has(.join-cta:hover, .join-cta:focus-visible) .saff-gap {
+    background-color: var(--color-copper-light);
+    scale: 1.25;
+  }
+
   /* Link: underline sweeping in from the left, out to the right */
   .link-sweep {
     position: relative;
