@@ -1,47 +1,32 @@
-# OpenNext Starter
+# MSSN LASU website
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+The website of the Muslim Students' Society of Nigeria, Lagos State University branch.
 
-## Getting Started
+**Live:** https://mssn-lasu.mssn-lasu.workers.dev
 
-Read the documentation at https://opennext.js.org/cloudflare.
+## Stack
 
-## Develop
+- Next.js (App Router), TypeScript, Tailwind CSS v4
+- Motion (Framer Motion) for animation
+- Supabase: auth and database (schema in `supabase/migrations/`)
+- Cloudflare Workers via OpenNext for hosting; Cloudflare R2 for images
 
-Run the Next.js development server:
+## Local setup
 
-```bash
-npm run dev
-# or similar package manager command
-```
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the Supabase values
+3. `npm run dev`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Database changes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every change is a numbered SQL file in `supabase/migrations/`.
+Run new files in order in the Supabase SQL Editor, then commit them.
 
-## Preview
+## Deploying
 
-Preview the application locally on the Cloudflare runtime:
+Merging into `main` deploys to production automatically (Cloudflare Workers Builds).
+Every pull request gets its own preview URL. Do not deploy from a local machine.
 
-```bash
-npm run preview
-# or similar package manager command
-```
+## Checks before every commit
 
-## Deploy
-
-Deploy the application to Cloudflare:
-
-```bash
-npm run deploy
-# or similar package manager command
-```
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+npx tsc --noEmit && npm run build
