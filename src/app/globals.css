@@ -147,6 +147,11 @@
   }
 }
 
+/* Below-the-fold headlines wait until scrolled into view (set by <Reveal />) */
+.reveal-pending .word-rise {
+  animation: none;
+}
+
 @keyframes word-rise {
   to {
     transform: translateY(0);
