@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
-/* MSSN LASU design tokens — Night & Sand */
+/* MSSN LASU design tokens — Green & Gold
+   Names are roles: ink = dark brand green, copper = gold accent.
+   Contrast (on sand #f4ebdd unless noted):
+   ink 10.7 · copper-deep 5.8 (5.0 on sand-deep) · muted 5.2 · emerald 4.9
+   copper-light 7.3 on ink · mist 5.8 on ink · copper 3.1 (non-text only) */
 @theme {
-  --color-ink: #0b1a2b;
-  --color-ink-soft: #13263b;
+  --color-ink: #0f3a28;
+  --color-ink-soft: #164a34;
   --color-sand: #f4ebdd;
   --color-sand-deep: #e8dac3;
-  --color-copper: #b8763e;
-  --color-copper-deep: #8f5524;
-  --color-copper-light: #d49a62;
-  --color-emerald: #1f6b4f;
-  --color-muted: #5b6573;
-  --color-mist: #8a97a6;
+  --color-copper: #a8801c;
+  --color-copper-deep: #735609;
+  --color-copper-light: #e8c04a;
+  --color-emerald: #157535;
+  --color-muted: #56635b;
+  --color-mist: #a3b3a9;
 
   --ease-saff: cubic-bezier(0.22, 1, 0.36, 1);
 }
