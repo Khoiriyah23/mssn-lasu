@@ -24,8 +24,12 @@ Run new files in order in the Supabase SQL Editor, then commit them.
 
 ## Deploying
 
-Merging into `main` deploys to production automatically (Cloudflare Workers Builds).
-Every pull request gets its own preview URL. Do not deploy from a local machine.
+Deploys are manual. After a pull request is merged into `main`:
+
+    git switch main && git pull && npm run deploy
+
+Wrangler must be logged in to the MSSN Cloudflare account (`npx wrangler whoami`).
+The account is pinned in `wrangler.jsonc`, so a deploy cannot go to another account.
 
 ## Checks before every commit
 
