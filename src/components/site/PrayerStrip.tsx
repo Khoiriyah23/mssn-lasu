@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formatTime, getSchedule, lagosNow, type LagosNow, type PrayerRow } from "@/lib/prayer";
-import { supabaseRest } from "@/lib/supabase/rest";
+import { loadPrayerTimes } from "@/lib/prayer-client";
 
 const STATUS_LABEL = { next: "Next", now: "Now", tomorrow: "Tomorrow" } as const;
 
@@ -13,11 +13,7 @@ export function PrayerStrip() {
 
   useEffect(() => {
     let cancelled = false;
-    supabaseRest("prayer_times?select=prayer,adhan,iqamah")
-      .then((res) => {
-        if (!res.ok) throw new Error(`Prayer times request failed: ${res.status}`);
-        return res.json() as Promise<PrayerRow[]>;
-      })
+    loadPrayerTimes()
       .then((data) => {
         if (!cancelled) setRows(data);
       })
