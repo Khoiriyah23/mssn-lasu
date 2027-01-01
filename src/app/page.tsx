@@ -1,11 +1,8 @@
-import { Hero } from "@/components/home/Hero";
-import { PrayerSection } from "@/components/home/PrayerSection";
-
 export default function Home() {
   return (
     <main>
-      <Hero />
-      <PrayerSection />
+      <h1>MSSN LASU</h1>
+      <p>Our new website is being built.</p>
     </main>
   );
 }
